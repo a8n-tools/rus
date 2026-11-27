@@ -147,7 +147,7 @@ mod tests {
         for _ in 0..4 {
             record_login_attempt(&conn, "alice", false);
         }
-        record_login_attempt(&conn, "alice", true); // success — should not count
+        record_login_attempt(&conn, "alice", true); // success - should not count
         assert!(!is_account_locked(&conn, "alice", 5, 30));
     }
 
@@ -201,7 +201,7 @@ mod tests {
             )
             .unwrap();
         }
-        // Lockout window is 30 minutes — these attempts are outside it
+        // Lockout window is 30 minutes - these attempts are outside it
         assert!(!is_account_locked(&conn, "alice", 5, 30));
     }
 

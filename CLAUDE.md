@@ -40,11 +40,11 @@ cargo build --release --no-default-features --features saas
 ## Common Commands
 
 ```bash
-# Dev server — Traefik-routed (see "Per-Developer Instances" below)
+# Dev server - Traefik-routed (see "Per-Developer Instances" below)
 just dev                               # Standalone mode (default)
 just dev saas                          # SaaS mode
 
-# Local dev server — cargo-watch on localhost:4001
+# Local dev server - cargo-watch on localhost:4001
 just dev-local                         # Start with hot-reload
 
 # Teardown (both stacks)
@@ -290,16 +290,16 @@ Each developer gets their own instance at `https://{USER}-rus.a8n.run`, where `{
 **If you don't have Traefik**, use `just dev-local` for a localhost:4001 setup with cargo-watch hot-reload.
 
 ### Docker Compose Files
-- **`compose.dev.yml`** — Per-developer Traefik instance (production Dockerfile, `oci-build/Dockerfile`)
-- **`compose.yml`** — Local dev with cargo-watch (dev Dockerfile, `./Dockerfile`)
+- **`compose.dev.yml`** - Per-developer Traefik instance (production Dockerfile, `oci-build/Dockerfile`)
+- **`compose.yml`** - Local dev with cargo-watch (dev Dockerfile, `./Dockerfile`)
 - **`examples/compose.yml`**: Reference deployment for a parent app behind Traefik; not used by any `just` recipe
 
 ## Build System
 
 A single `Dockerfile` builds both modes via `BUILD_MODE` ARG (`standalone` default, `saas`). The binary is copied to `/app/app` inside the container regardless of mode.
 
-- **`docker build -t rus .`** — standalone image
-- **`docker build --build-arg BUILD_MODE=saas -t rus-saas .`** — saas image
+- **`docker build -t rus .`** - standalone image
+- **`docker build --build-arg BUILD_MODE=saas -t rus-saas .`** - saas image
 
 ### Supporting scripts
 - **`oci-build/get-tags.nu`**: Derives image tags from `git describe`.
@@ -320,6 +320,6 @@ The all-targets counts halved in RUS-24 without a test being retired: `src/main.
 `.forgejo/workflows/check.yml` runs the static source-tree guard, then fmt, clippy and build for both feature legs, then the guarded cargo tests and the static page tests, on every push and pull request; the runner's Node is the `node24` binary, and the step fails rather than skipping when no runtime resolves. `.forgejo/workflows/build-oci-image.yml` builds both `rus` and `rus-saas` images in parallel via a matrix strategy.
 
 ### Container Directory Layout
-- `/app` — binary and static files (`WORKDIR`)
-- `/data` — persistent database storage (mount volume here)
-- `/config` — reserved mount point for future configuration files (e.g., `/config/.env`)
+- `/app` - binary and static files (`WORKDIR`)
+- `/data` - persistent database storage (mount volume here)
+- `/config` - reserved mount point for future configuration files (e.g., `/config/.env`)

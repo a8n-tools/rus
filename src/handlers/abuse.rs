@@ -624,7 +624,7 @@ mod tests {
         )
         .await;
 
-        // Dismiss again — should fail
+        // Dismiss again - should fail
         let resp = test::call_service(
             &app,
             test::TestRequest::post()

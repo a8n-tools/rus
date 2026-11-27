@@ -572,4 +572,4 @@ Toggle high contrast on, navigate to a different page, confirm it stays active. 
 
 Confirm Features/About are on the left next to RUS logo. Confirm contrast and theme toggles are to the left of Log In / Sign Up.
 
-Note: `maintenance.html` has no navbar — it is a standalone error page with no navigation, so it does not get a contrast toggle button. It will still benefit from high contrast mode through the CSS variable overrides if contrast was toggled on a previous page.
+Note: `maintenance.html` has no navbar - it is a standalone error page with no navigation, so it does not get a contrast toggle button. It will still benefit from high contrast mode through the CSS variable overrides if contrast was toggled on a previous page.

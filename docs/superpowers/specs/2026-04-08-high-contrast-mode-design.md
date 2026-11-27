@@ -11,7 +11,7 @@ Add a high contrast mode that works independently alongside the existing light/d
 
 - New `data-contrast="high"` attribute on `<html>`, independent of `data-theme`
 - Persisted in `localStorage` key `rus_contrast`
-- High contrast CSS layers on top of existing light/dark variables — no changes to existing theme values
+- High contrast CSS layers on top of existing light/dark variables - no changes to existing theme values
 
 ## High Contrast Dark Palette
 
@@ -55,10 +55,10 @@ Darker orange (`#c53d00`) for better contrast on white backgrounds.
 
 Add two override blocks in `styles.css`:
 
-1. `[data-contrast="high"]` — dark high-contrast (default dark theme + contrast boost)
-2. `[data-theme="light"][data-contrast="high"]` — light high-contrast
+1. `[data-contrast="high"]` - dark high-contrast (default dark theme + contrast boost)
+2. `[data-theme="light"][data-contrast="high"]` - light high-contrast
 
-These override only the CSS custom properties. No structural CSS changes needed — the existing component styles consume the variables unchanged.
+These override only the CSS custom properties. No structural CSS changes needed - the existing component styles consume the variables unchanged.
 
 Also add a `.contrast-toggle-btn` class (same dimensions/style as `.theme-toggle-btn`).
 
@@ -66,10 +66,10 @@ Also add a `.contrast-toggle-btn` class (same dimensions/style as `.theme-toggle
 
 Add to the existing IIFE:
 
-- `CONTRAST_KEY = 'rus_contrast'` — localStorage key
+- `CONTRAST_KEY = 'rus_contrast'` - localStorage key
 - Read saved contrast on load, apply `data-contrast` attribute
-- `window.__toggleContrast()` — toggles `data-contrast` between `"high"` and `"normal"`
-- `window.__updateContrastIcon()` — updates the button icon (filled vs outline half-circle)
+- `window.__toggleContrast()` - toggles `data-contrast` between `"high"` and `"normal"`
+- `window.__updateContrastIcon()` - updates the button icon (filled vs outline half-circle)
 - Call `__updateContrastIcon()` on DOMContentLoaded
 
 ## Navbar Layout Changes

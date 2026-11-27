@@ -336,7 +336,7 @@ button[type="submit"]:disabled {
     font-size: 1em;
 }
 
-/* Gradient accent bar mixin — applied via .accent-card */
+/* Gradient accent bar mixin - applied via .accent-card */
 .accent-card {
     background: var(--bg-card);
     border-radius: 16px;

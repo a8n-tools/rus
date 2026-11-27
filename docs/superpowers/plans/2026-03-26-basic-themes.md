@@ -597,7 +597,7 @@ In admin.html's inline `<style>` block, replace hardcoded shadow values:
 
 - [ ] **Step 4: Fix `.info-box` on setup.html-style elements if present**
 
-The admin page's inline styles don't have an `.info-box` but do have hardcoded colors for `.text-muted` — this already uses `var(--text-muted)` so it's fine.
+The admin page's inline styles don't have an `.info-box` but do have hardcoded colors for `.text-muted` - this already uses `var(--text-muted)` so it's fine.
 
 - [ ] **Step 5: Commit**
 
