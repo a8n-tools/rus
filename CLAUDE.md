@@ -40,7 +40,7 @@ cargo build --release --no-default-features --features saas
 ## Common Commands
 
 ```bash
-# Dev server (Traefik-routed, see "Per-Developer Instances" below)
+# Dev server: Traefik-routed (see "Per-Developer Instances" below)
 just dev                               # Standalone mode (default)
 just dev saas                          # SaaS mode
 

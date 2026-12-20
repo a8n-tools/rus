@@ -58,7 +58,7 @@ Add two override blocks in `styles.css`:
 1. `[data-contrast="high"]`: dark high-contrast (default dark theme + contrast boost)
 2. `[data-theme="light"][data-contrast="high"]`: light high-contrast
 
-These override only the CSS custom properties. No structural CSS changes needed: the existing component styles consume the variables unchanged.
+These override only the CSS custom properties. No structural CSS changes needed. The existing component styles consume the variables unchanged.
 
 Also add a `.contrast-toggle-btn` class (same dimensions/style as `.theme-toggle-btn`).
 
