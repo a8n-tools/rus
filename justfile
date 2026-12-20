@@ -30,6 +30,13 @@ dev_image := "ghcr.io/niceguyit/rust-builder-musl:v1.1.0-rust1.98.1-alpine"
 # `release_crate` defaults to `app` ("rus"), so it is not set.
 release_layout := "generic"
 
+# Mirrors `.forgejo/workflows/check.yml`'s `noseyparker_findings_exclude` input
+# so the local `commit-msg` hook (`check-secrets-staged`) suppresses the same
+# intentional dev credentials and test fixtures CI already does, instead of
+# failing on them whenever a commit touches one of their files. Keep this list
+# in sync with check.yml's.
+secrets_noseyparker_findings_exclude := "57e9cedb4b10ba082b962e2013e30f73d0bfdcb1,38c10134d1e530ce34e613620738583a3e06f1ce,4f8e09928795e7473c66af3cfcd40e3a97ab2eb8,80a09f38e18046a5df959804d1329e1b8c582d2b,b4f41ea35f7fcd55877280c00bcbeceb7508f1f9,abd0114be9da0223dee49c05e33b3e16e5b6be24"
+
 import 'common/common.just'
 
 # List available recipes. Keep FIRST: just picks the default recipe by source order (SPEC-1.6, SPEC-3.2).
