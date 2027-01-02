@@ -1,9 +1,9 @@
 # Rust URL Shortener (RUS) - Task Runner
 
-# SPEC-3.2, SPEC-3.5: required because the default recipe below redefines one common.just also defines.
+# SPEC-3.1.2, SPEC-3.2.2: required because the default recipe below redefines one common.just also defines.
 set allow-duplicate-recipes := true
 
-# SPEC-3.1: set before the import line below, per SPEC-1.5.
+# SPEC-3.1.1: set before the import line below, per SPEC-1.3.1.
 app := "rus"
 
 # RUS-47: route the fmt-only pre-commit/pre-push leg through a `docker run`
@@ -16,12 +16,12 @@ pre_commit_mode := "docker"
 # by this repo's own `check-ci` for every feature leg. Matches the `builder`
 # stage in oci-build/Dockerfile so local checks use the same toolchain rus
 # is built against.
-# Set before the import line (SPEC-3.1, SPEC-3.4) since common.just also defines `dev_image`.
+# Set before the import line (SPEC-3.1.1, SPEC-3.2.1) since common.just also defines `dev_image`.
 dev_image := "ghcr.io/niceguyit/rust-builder-musl:v1.1.0-rust1.98.1-alpine"
 
 # RUS-47: `check-ci` carries the heavy per-leg matrix (source-tree guard,
 # clippy and build for both feature legs, guarded cargo tests, static page
-# tests). It is NOT wired into `pre_push_checks`: STD-4.2 and STD-4.3 forbid
+# tests). It is NOT wired into `pre_push_checks`: PSTD-1.2.2 and PSTD-1.2.3 forbid
 # compiling code in a git hook, and the CI job in `.forgejo/workflows/check.yml`
 # is the authoritative run of that matrix. Run `just check-ci` on demand
 # before a push when local confidence beats waiting for CI.
@@ -30,9 +30,18 @@ dev_image := "ghcr.io/niceguyit/rust-builder-musl:v1.1.0-rust1.98.1-alpine"
 # `release_crate` defaults to `app` ("rus"), so it is not set.
 release_layout := "generic"
 
+# The exact cspell version `check-spelling` runs, pinned to the same value
+# the check-spelling action's `version` input uses in check.yml.
+cspell_version := "10.5.2"
+
+# Mirrors the same id already excluded in check.yml's `noseyparker_findings_exclude`:
+# password examples in README.md and CLAUDE.md test snippets, so the local
+# check-secrets-staged hook does not fail on them the way CI already does not.
+secrets_noseyparker_findings_exclude := "b4f41ea35f7fcd55877280c00bcbeceb7508f1f9"
+
 import 'common/common.just'
 
-# List available recipes. Keep FIRST: just picks the default recipe by source order (SPEC-1.6, SPEC-3.2).
+# List available recipes. Keep FIRST: just picks the default recipe by source order (SPEC-1.3.2, SPEC-3.1.2).
 default:
     @just --list
 
@@ -222,8 +231,8 @@ dev-clean-all: dev-clean
 # RUS-47: `install-hooks`, `pre-commit` and the fmt-only leg of `pre-push` now
 # come from common.just. The heavy per-leg check matrix (source-tree guard,
 # clippy and build per feature leg, guarded cargo tests, static page tests)
-# lives in `check-ci` below. It is NOT in `pre_push_checks`: STD-4.2 forbids
-# compiling in a git hook and STD-4.3 forbids a compile step reachable
+# lives in `check-ci` below. It is NOT in `pre_push_checks`: PSTD-1.2.2 forbids
+# compiling in a git hook and PSTD-1.2.3 forbids a compile step reachable
 # through `pre_push_checks`; CI runs this matrix in `.forgejo/workflows/check.yml`
 # instead. Run `just check-ci` on demand when a local full-suite run is wanted.
 

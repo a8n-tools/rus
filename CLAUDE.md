@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-This repo consumes `common` as a git submodule (`common/`) and imports `common/common.just` from the root `justfile`; `common/docs/standards.md` (@common/docs/standards.md) governs it.
+This repo consumes `common` as a git submodule (`common/`) and imports `common/common.just` from the root `justfile`; `common/docs/profile-standards.md` (@common/docs/profile-standards.md) governs it.
 
 ## Project Overview
 
@@ -60,7 +60,7 @@ just test-saas                         # Guarded cargo tests, saas leg only
 just test-js                           # Static page tests (static/tests, Node container)
 just lint                              # Clippy (standalone)
 just fmt                               # Format code
-just pre-push                          # Lightweight pre-push guards from common.just: fmt + em-dash + dprint. The heavy matrix lives in `just check-ci` and runs on demand or in CI (STD-4.2 forbids compiling in a hook).
+just pre-push                          # Lightweight pre-push guards from common.just: fmt + em-dash + check-tracker-refs + dprint + check-spelling. The heavy matrix lives in `just check-ci` and runs on demand or in CI (PSTD-1.2.2 forbids compiling in a hook).
 just check-ci                          # Every CI check: source-tree guard, clippy and build per leg, the guarded cargo tests, and the static page tests (RUS-47). Run before a push when local confidence beats waiting for CI; CI runs the same steps in .forgejo/workflows/check.yml.
 ```
 
@@ -125,7 +125,7 @@ src/
 - Assets: styles.css (global styles), theme.js (theme and contrast toggles), and auth.js, which handles token management and is served as k9f3x2m7.js
 - dashboard.html carries an Account section over `GET`/`PATCH /api/me`: the security alert address (standalone only, RUS-17) and the new-location alert opt-out (both modes, RUS-18). Its `apiFetch` helper picks the bearer token or the cookie from the `auth_mode` that `/api/config` reports, so one page serves both legs
 - `static/tests/` covers that page logic (RUS-20). `dom.mjs` extracts a page's real `<script>` tags, resolving `k9f3x2m7.js` back to `auth.js` the way `serve_auth_js` does, and evaluates them in a `node:vm` context wired to a stub DOM, `fetch` and `localStorage`, so the tests drive the shipped page rather than a copy of its logic. Covered: the Account section painting and its changed-fields-only PATCH in both auth modes, the bearer-versus-cookie split, the 400 path, and signup's optional address
-- Run them with `just test-js`, or as the last step of `just check-ci` (RUS-47); CI runs the same entry point in `.forgejo/workflows/check.yml`. `just pre-push` does NOT run them, since STD-4.2 forbids compiling in a hook. `static/tests/run.mjs` is that entry point: it discovers the `*.test.mjs` files itself and exits non-zero when fewer than the expected number of tests report, because `node --test` exits 0 when its arguments match no file. The cargo legs are held to the same kind of floor by `scripts/check-cargo-tests-ran.nu`; see "Test floors" under CI
+- Run them with `just test-js`, or as the last step of `just check-ci`; CI runs the same entry point in `.forgejo/workflows/check.yml`. `just pre-push` does NOT run them, since PSTD-1.2.2 forbids compiling in a hook. `static/tests/run.mjs` is that entry point: it discovers the `*.test.mjs` files itself and exits non-zero when fewer than the expected number of tests report, because `node --test` exits 0 when its arguments match no file. The cargo legs are held to the same kind of floor by `scripts/check-cargo-tests-ran.nu`; see "Test floors" under CI
 
 ### API Structure
 - **Public**: `/api/register`, `/api/login`, `/api/login-approval` (GET, POST), `/{short_code}` (redirect)
